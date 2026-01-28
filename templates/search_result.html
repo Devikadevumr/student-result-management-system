@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Search Result</h2>
+
+    {% if student %}
+        <table border="1" cellpadding="10" cellspacing="0" style="margin:auto;">
+            <tr>
+                <th>University No</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Marks</th>
+                <th>Grade</th>
+            </tr>
+            <tr>
+                <td>{{ student[1] }}</td>
+                <td>{{ student[2] }}</td>
+                <td>{{ student[3] }}</td>
+                <td>{{ student[4] }}</td>
+                <td>{{ student[5] }}</td>
+            </tr>
+        </table>
+    {% else %}
+        <p style="color:red; text-align:center;">
+            No student found with University Number {{ university_no }}
+        </p>
+    {% endif %}
+
+    <div style="text-align:center; margin-top:20px;">
+        <a href="/view"><button>Back</button></a>
+    </div>
+</div>
+
+</body>
+</html>

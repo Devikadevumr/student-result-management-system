@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="view-page">
+
+<!-- NAV BAR -->
+<div class="nav">
+    <a href="/">Home</a>
+
+    {% if session.get('admin') %}
+        <a href="/add">Add Result</a>
+        <a href="/view">View Results</a>
+        <a href="/logout">Admin Logout</a>
+    {% endif %}
+
+    {% if session.get('student') %}
+        <a href="/student-logout">Student Logout</a>
+    {% endif %}
+</div>
+
+<!-- ANIMATION -->
+<div class="edu-animation">
+    <span class="cap cap1">🎓</span>
+    <span class="cap cap2">🎓</span>
+    <span class="cap cap3">🎓</span>
+</div>
+
+<!-- PAGE TITLE + EXPORT -->
+<div class="container">
+    <h1>Student Results</h1>
+
+    <div style="text-align:center; margin-bottom:20px;">
+        <a href="/export/excel"><button>Download Excel</button></a>
+        <a href="/export/pdf"><button>Download PDF</button></a>
+    </div>
+</div>
+<!-- SEARCH FORM --> 
+<div class="container" style="max-width:400px;">
+    <h3>Search by University Number</h3>
+
+    <form action="/search" method="post">
+        <input type="text" name="university_no"
+               placeholder="Enter University Number" required>
+
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<!-- ================= CSE DEPARTMENT ================= -->
+<div class="container">
+    <h2 style="text-align:center;">CSE Department</h2>
+
+    <table border="1" cellpadding="10" cellspacing="0" style="margin:auto;">
+        <tr>
+            <th>ID</th>
+            <th>University No</th>
+            <th>Name</th>
+            <th>Marks</th>
+            <th>Grade</th>
+            <th>Action</th>
+
+        </tr>
+
+        {% for row in cse_results %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>{{ row[5] }}</td>
+            <td>
+                <a href="/edit/{{ row[0] }}">
+                    <button>Edit</button>
+                </a>
+
+                <form action="/delete/{{ row[0] }}" method="post"
+                    onsubmit="return confirm('Are you sure?');"
+                    style="display:inline;">
+                    <button style="background:red;color:white;">Delete</button>
+                </form>
+            </td>
+
+
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<!-- ================= CIVIL DEPARTMENT ================= -->
+<div class="container">
+    <h2 style="text-align:center;">Civil Department</h2>
+
+    <table border="1" cellpadding="10" cellspacing="0" style="margin:auto;">
+        <tr>
+            <th>ID</th>
+            <th>University No</th>
+            <th>Name</th>
+            <th>Marks</th>
+            <th>Grade</th>
+            <th>Action</th>
+
+        </tr>
+
+        {% for row in civil_results %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>{{ row[5] }}</td>
+            <td>
+                <a href="/edit/{{ row[0] }}">
+                    <button>Edit</button>
+                </a>
+
+                <form action="/delete/{{ row[0] }}" method="post"
+                    onsubmit="return confirm('Are you sure?');"
+                    style="display:inline;">
+                    <button style="background:red;color:white;">Delete</button>
+                </form>
+            </td>
+
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>

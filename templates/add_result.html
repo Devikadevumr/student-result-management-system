@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="add-page">
+<div class="writing-bg"></div>
+
+<div class="nav">
+    <a href="/">Home</a>
+    {% if session.get('admin') %}
+      <a href="/add">Add Result</a>
+      <a href="/view">View Results</a>
+    {% endif %}
+
+    {% if session.get('admin') %}
+      <a href="/logout">Admin Logout</a>
+    {% endif %}
+
+    {% if session.get('student') %}
+        <a href="/student-logout">Student Logout</a>
+    {% endif %}
+
+</div>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="popup-overlay">
+      <div class="popup">
+        <p>{{ messages[0] }}</p>
+        <button onclick="closePopup()">OK</button>
+      </div>
+    </div>
+  {% endif %}
+{% endwith %}
+
+<div class="container">
+    <h1>Add Student Result</h1>
+
+    <form method="post">
+      <input type="text" name="university_no" placeholder="University Number" required>
+      <input type="text" name="name" placeholder="Student Name" required>
+      <input type="text" name="department" placeholder="Department" required>
+    
+      <input type="number" name="marks" placeholder="Marks" required>
+
+      <button type="submit">Save Result</button>
+    </form>
+
+</div>
+<script>
+function closePopup() {
+    document.querySelector('.popup-overlay').style.display = 'none';
+}
+</script>
+
+</body>
+</html>

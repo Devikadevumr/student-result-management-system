@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result System</title>
+
+    <!-- Linking CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home">
+
+    <div class="nav">
+        <a href="/">Home</a>
+
+        {% if session.get('admin') %}
+            <a href="/add">Add Result</a>
+            <a href="/view">View Results</a>
+            <a href="/logout">Admin Logout</a>
+        {% endif %}
+
+        {% if session.get('student') %}
+            <a href="/student-logout">Student Logout</a>
+        {% endif %}
+    </div>
+
+
+
+
+    <div class="container">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="logo">
+
+        <h1>Student Result Management System</h1>
+        <p>This is my first Flask project</p>
+        <!-- LOGIN BUTTONS START -->
+      
+        <div class="login-options">
+            <a href="/login" class="btn">Admin Login</a>
+            <a href="/student-login" class="btn">Student Login</a>
+        </div>
+        
+
+    <!-- LOGIN BUTTONS END -->
+    </div>
+
+</body>
+</html>
