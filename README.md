@@ -1,5 +1,4 @@
-# student-result-management-system
-Flask-based Student Result Management System with admin &amp; student roles
+
 # 🎓 Student Result Management System
 
 A web-based application built using **Flask** to manage and view student academic results with separate roles for **Admin** and **Student**.
