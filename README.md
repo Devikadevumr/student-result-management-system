@@ -1,30 +1,37 @@
-🎓 Student Result Management System
 
-A web-based application built using Flask to manage and view student academic results with separate roles for Admin and Student.
+# 🎓 Student Result Management System
 
-🚀 Features
+A web-based application built using **Flask** to manage and view student academic results with separate roles for **Admin** and **Student**.
 
-👩‍💼 Admin
+---
+
+## 🚀 Features
+
+### 👩‍💼 Admin
 - Secure admin login
 - Add student results
 - View all student results
 - Search student by University Number
 - Delete student records
-- Export results as Excel and PDF
+- Export results as **Excel** and **PDF**
 - Department-wise result separation (CSE / Civil)
 
-🎓 Student
+### 🎓 Student
 - Student login using University Number, Department & Password
 - View individual result securely
 - Logout functionality
 
-🛠️ Tech Stack
-- Backend: Python (Flask)
-- Frontend: HTML, CSS
-- Database: SQLite
-- Version Control: Git & GitHub
+---
 
-🧠 Key Concepts Used
+## 🛠️ Tech Stack
+- **Backend:** Python (Flask)
+- **Frontend:** HTML, CSS
+- **Database:** SQLite
+- **Version Control:** Git & GitHub
+
+---
+
+## 🧠 Key Concepts Used
 - Role-based authentication (Admin vs Student)
 - Session management
 - SQL queries with filtering & sorting
@@ -32,9 +39,9 @@ A web-based application built using Flask to manage and view student academic re
 - Clean UI with UX-focused design
 - Error handling & validation
 
-📸 Screenshots
+---
 
-
+## 📸 Screenshots
 ### Home Page
 ![Home Page](screenshots/home_page.png)
 
@@ -44,6 +51,15 @@ A web-based application built using Flask to manage and view student academic re
 ### Student – Result Page
 ![Student Result](screenshots/student_result.png)
 
-👩‍💻 Developed by
-Devika MR  
-B.Tech CSE Student
+---
+
+## 📌 Future Enhancements
+- Password hashing
+- Pagination
+- Deployment on cloud (Render / Railway)
+
+---
+
+## 👩‍💻 Developed by
+**Devika MR**  
+B.Tech CSE Student  
